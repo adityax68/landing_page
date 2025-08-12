@@ -7,7 +7,7 @@ const FloatingSpheres = () => {
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         {/* Blue sphere */}
         <div 
-          className="absolute w-32 h-32 bg-blue-400/10 rounded-full blur-xl"
+          className="absolute w-20 h-20 bg-blue-400/10 rounded-full blur-xl"
           style={{
             top: '15%',
             left: '10%',
@@ -17,7 +17,7 @@ const FloatingSpheres = () => {
         
         {/* Purple sphere */}
         <div 
-          className="absolute w-40 h-40 bg-purple-400/10 rounded-full blur-xl"
+          className="absolute w-26 h-26 bg-purple-400/10 rounded-full blur-xl"
           style={{
             top: '25%',
             right: '15%',
@@ -27,7 +27,7 @@ const FloatingSpheres = () => {
         
         {/* Cyan sphere */}
         <div 
-          className="absolute w-24 h-24 bg-cyan-400/10 rounded-full blur-lg"
+          className="absolute w-15 h-15 bg-cyan-400/10 rounded-full blur-lg"
           style={{
             top: '60%',
             left: '20%',
@@ -37,7 +37,7 @@ const FloatingSpheres = () => {
         
         {/* Pink sphere */}
         <div 
-          className="absolute w-36 h-36 bg-pink-400/10 rounded-full blur-xl"
+          className="absolute w-23 h-23 bg-pink-400/10 rounded-full blur-xl"
           style={{
             top: '70%',
             right: '25%',
@@ -47,7 +47,7 @@ const FloatingSpheres = () => {
         
         {/* Green sphere */}
         <div 
-          className="absolute w-28 h-28 bg-green-400/10 rounded-full blur-lg"
+          className="absolute w-18 h-18 bg-green-400/10 rounded-full blur-lg"
           style={{
             top: '45%',
             left: '70%',
@@ -57,7 +57,7 @@ const FloatingSpheres = () => {
         
         {/* Orange sphere */}
         <div 
-          className="absolute w-44 h-44 bg-orange-400/10 rounded-full blur-xl"
+          className="absolute w-28 h-28 bg-orange-400/10 rounded-full blur-xl"
           style={{
             top: '80%',
             left: '60%',
@@ -67,7 +67,7 @@ const FloatingSpheres = () => {
         
         {/* Yellow sphere */}
         <div 
-          className="absolute w-20 h-20 bg-yellow-400/10 rounded-full blur-md"
+          className="absolute w-13 h-13 bg-yellow-400/10 rounded-full blur-md"
           style={{
             top: '35%',
             left: '50%',
@@ -77,7 +77,7 @@ const FloatingSpheres = () => {
         
         {/* Indigo sphere */}
         <div 
-          className="absolute w-32 h-32 bg-indigo-400/10 rounded-full blur-xl"
+          className="absolute w-20 h-20 bg-indigo-400/10 rounded-full blur-xl"
           style={{
             top: '55%',
             right: '40%',
@@ -93,13 +93,13 @@ const FloatingSpheres = () => {
             transform: translateY(0px) translateX(0px) scale(1); 
           }
           25% { 
-            transform: translateY(-40px) translateX(20px) scale(1.1); 
+            transform: translateY(-26px) translateX(13px) scale(1.1); 
           }
           50% { 
-            transform: translateY(-80px) translateX(0px) scale(0.9); 
+            transform: translateY(-51px) translateX(0px) scale(0.9); 
           }
           75% { 
-            transform: translateY(-40px) translateX(-20px) scale(1.05); 
+            transform: translateY(-26px) translateX(-13px) scale(1.05); 
           }
         }
       `}</style>

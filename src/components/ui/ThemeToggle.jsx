@@ -1,56 +1,62 @@
 import React, { useState, useEffect } from 'react';
 
 const ThemeToggle = () => {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(true); // Default to dark theme
 
   useEffect(() => {
-    // Check for saved theme preference or default to dark
+    // Check if user has a saved preference
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme) {
-      setIsDark(savedTheme === 'dark');
-      document.documentElement.classList.toggle('light', savedTheme === 'light');
+      const isDarkTheme = savedTheme === 'dark';
+      setIsDark(isDarkTheme);
+      applyTheme(isDarkTheme);
+    } else {
+      // Default to dark theme if no preference saved
+      applyTheme(true);
     }
   }, []);
+
+  const applyTheme = (isDarkTheme) => {
+    if (isDarkTheme) {
+      document.documentElement.classList.remove('light');
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.add('light');
+    }
+  };
 
   const toggleTheme = () => {
     const newTheme = !isDark;
     setIsDark(newTheme);
-    
-    // Toggle CSS class
-    document.documentElement.classList.toggle('light', newTheme);
-    
-    // Save preference
+    applyTheme(newTheme);
     localStorage.setItem('theme', newTheme ? 'dark' : 'light');
-    
-    // Debug log
-    console.log('Theme toggled to:', newTheme ? 'dark' : 'light');
   };
 
   return (
     <button
       onClick={toggleTheme}
-      className="p-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all duration-200 border border-slate-700 hover:border-slate-600 hover:scale-105"
+      className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 text-slate-300 hover:text-white transition-all duration-200 backdrop-blur-sm border border-slate-700/50"
       aria-label="Toggle theme"
-      title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
     >
       {isDark ? (
-        // Sun icon for dark mode
+        // Sun icon for dark theme (click to switch to light)
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+          <path 
+            strokeLinecap="round" 
+            strokeLinejoin="round" 
+            strokeWidth={2} 
+            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" 
           />
         </svg>
       ) : (
-        // Moon icon for light mode
+        // Moon icon for light theme (click to switch to dark)
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+          <path 
+            strokeLinecap="round" 
+            strokeLinejoin="round" 
+            strokeWidth={2} 
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" 
           />
         </svg>
       )}
